@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   Fainansu (ファイナンス) — Palet Minimalis Jepang (Washi, Sumi & Shu-iro)
+   ===================================================================== */
+:root {
+  --bg: #f6f4ee; /* Washi — kertas tradisional Jepang */
+  --card: #fcfbf7; /* Shiro-washi */
+  --ink: #1c1d1b; /* Sumi — tinta arang */
+  --muted: #78766e; /* Hai-iro — abu hangat */
+  --line: #e3dfd4; /* Suna — garis shoji/tatami */
+  --soft: #edeae0; /* Kinari */
+  --hero: #1c1d1b; /* Sumi-iro */
+  --hero-ink: #f6f4ee;
+
+  /* Aksen khas Jepang yang tenang */
+  --terracotta: #b83b2b; /* Shu-iro / Akane — merah stempel Hanko */
+  --oliva: #4d6b53; /* Matcha / Take — hijau bambu */
+  --limone: #997839; /* Kitsune */
+  --limone-fill: #b59a6a; /* Hinoki */
+  --amalfi: #354e63; /* Ai-iro — biru indigo */
+  --oro: #b59a6a; /* Hinoki / Kinpaku — kayu & emas tipis */
+  --prugna: #6b5b57; /* Azuki */
+  --salvia: #68766d; /* Rikyu-nezumi */
+  --grigio: #9e9b91;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* "Yoru" — Malam di Kyoto */
+  :root {
+    --bg: #131413;
+    --card: #1b1d1b;
+    --ink: #ece9e1;
+    --muted: #929088;
+    --line: #2c2f2c;
+    --soft: #232623;
+    --hero: #1f2220;
+    --hero-ink: #ece9e1;
+
+    --terracotta: #dc6858;
+    --oliva: #7fa384;
+    --limone: #ccb282;
+    --limone-fill: #ccb282;
+    --amalfi: #7b96ab;
+    --oro: #c4ab7d;
+    --prugna: #9c8a85;
+    --salvia: #839188;
+    --grigio: #706e66;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-hero: var(--hero);
+  --color-hero-ink: var(--hero-ink);
+  --color-terracotta: var(--terracotta);
+  --color-oliva: var(--oliva);
+  --color-limone: var(--limone);
+  --color-limone-fill: var(--limone-fill);
+  --color-amalfi: var(--amalfi);
+  --color-oro: var(--oro);
+
+  --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", "Noto Serif JP", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Inter", system-ui, sans-serif;
+}
+
+html {
+  background: var(--bg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility rule-oro {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--oro), transparent);
+}
+
+@utility double-rule {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  height: 3px;
+}
+
+/* Panel Shoji & Jendela Bundar Zen (Marumado) sebagai pengganti lengkung Romawi */
+@utility shoji-panel {
+  border-radius: 20px;
+  box-shadow:
+    inset 0 0 0 1px rgba(246, 244, 238, 0.09),
+    0 18px 36px -22px rgba(20, 22, 20, 0.55);
+}
+
+@utility card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+@utility pt-safe {
+  padding-top: max(env(safe-area-inset-top), 16px);
+}
+
+@utility pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 12px);
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-sheet {
+  animation: sheet-up 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+@utility animate-fade {
+  animation: fade-in 180ms ease-out;
+}
+@utility animate-rise {
+  animation: rise 360ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
